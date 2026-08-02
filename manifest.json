@@ -1,6 +1,7 @@
 {
   "name": "My Health",
   "short_name": "My Health",
+  "description": "Personal Health Companion - Track medications, appointments, and vitals.",
   "start_url": "/my-health/",
   "display": "standalone",
   "background_color": "#eef2f5",
