@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Health</title>
 
+  <link rel="manifest" href="manifest.json">
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
   <!-- 1. CÓDIGO DE MONETIZAÇÃO DO ADSENSE/ADMOB WEB -->
   <!-- Substitua "ca-pub-8503601303761679" pelo seu ID de Publisher se necessário -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8503601303761679"
