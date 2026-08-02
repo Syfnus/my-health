@@ -1,0 +1,17 @@
+{
+  "name": "My Health",
+  "short_name": "My Health",
+  "start_url": "/my-health/",
+  "display": "standalone",
+  "background_color": "#eef2f5",
+  "theme_color": "#0284c7",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2966/2966327.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
