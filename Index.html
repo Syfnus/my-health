@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Health</title>
+
+  <!-- 1. CÓDIGO DE MONETIZAÇÃO DO ADSENSE/ADMOB WEB -->
+  <!-- Substitua "ca-pub-8503601303761679" pelo seu ID de Publisher se necessário -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8503601303761679"
+     crossorigin="anonymous"></script>
+
+  <style>
+    /* RESET E VARIÁVEIS DE DESIGN */
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    
+    :root {
+      --primary-gradient: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+      --bg-gradient: linear-gradient(180deg, #eef2f5 0%, #e0f2fe 100%);
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-color: #0284c7;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.03);
+    }
+
+    body { 
+      background: var(--bg-gradient); 
+      color: var(--text-main); 
+      display: flex; 
+      flex-direction: column; 
+      height: 100vh; 
+      overflow: hidden;
+    }
+    
+    header { 
+      background: var(--primary-gradient); 
+      color: white; 
+      padding: 20px 15px 15px; 
+      text-align: center; 
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+      box-shadow: var(--shadow-md);
+    }
+    header h1 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.3px; }
+    header p { font-size: 0.75rem; opacity: 0.9; margin-top: 2px; font-weight: 400; }
+    
+    main { flex: 1; padding: 18px 15px; overflow-y: auto; }
+    .aba { display: none; }
+    .aba.ativa { display: block; animation: fadeIn 0.25s ease-in-out; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .campo-box {
+      background: var(--card-bg);
+      padding: 16px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+    .campo { margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: block; margin-bottom: 6px; font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    input { 
+      width: 100%; padding: 12px; border: 1px solid var(--border-color); 
+      border-radius: 8px; font-size: 0.95rem; background: #f8fafc; color: var(--text-main); transition: all 0.2s ease;
+    }
+    input:focus { outline: none; border-color: var(--accent-color); background: #ffffff; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15); }
+
+    .btn { 
+      width: 100%; padding: 13px; background: var(--primary-gradient); color: white; border: none; 
+      border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, opacity 0.2s ease; margin-top: 5px;
+    }
+    .btn:active { transform: scale(0.98); opacity: 0.9; }
+
+    .section-title { margin: 15px 0 12px; font-size: 0.9rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .card { 
+      background: var(--card-bg); padding: 14px; border-radius: 12px; margin-bottom: 10px; box-shadow: var(--shadow-sm); 
+      border: 1px solid var(--border-color); border-left: 4px solid var(--accent-color); display: flex; justify-content: space-between; align-items: center; 
+    }
+    .card-info h4 { font-size: 0.95rem; color: var(--text-main); font-weight: 600; }
+    .card-info p { font-size: 0.82rem; color: var(--text-muted); margin-top: 3px; }
+
+    .card-dica { 
+      background: #ffffff; border-radius: 14px; padding: 18px; box-shadow: var(--shadow-sm); border: 1px solid #bae6fd;
+      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+    }
+    .card-dica h4 { color: #0284c7; margin-bottom: 8px; font-size: 1rem; font-weight: 700; }
+    .card-dica p { font-size: 0.92rem; color: #334155; line-height: 1.5; }
+
+    /* ESTILO PARA BANNER DE ANÚNCIO NO RODAPÉ/TELA */
+    .ad-banner-container {
+      margin: 15px 0;
+      text-align: center;
+      min-height: 50px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    nav { 
+      display: flex; background: var(--card-bg); border-top: 1px solid var(--border-color); padding: 6px 0; box-shadow: 0 -4px 10px rgba(0,0,0,0.03);
+    }
+    nav button { 
+      flex: 1; padding: 10px 2px; border: none; background: none; font-size: 0.75rem; color: var(--text-muted); cursor: pointer; 
+      display: flex; flex-direction: column; align-items: center; gap: 3px; font-weight: 500; transition: color 0.2s ease;
+    }
+    nav button.ativo { color: var(--accent-color); font-weight: 700; }
+
+    #overlay-anuncio { 
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(4px);
+      color: white; display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; 
+    }
+    .ads-caixa { 
+      background: #1e293b; padding: 25px; border-radius: 16px; text-align: center; width: 85%; max-width: 320px; box-shadow: var(--shadow-md); border: 1px solid #334155;
+    }
+    .contador-ads { font-size: 2.5rem; color: #38bdf8; margin: 15px 0; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 id="titulo-pagina">My Health</h1>
+    <p>Personal Health Companion</p>
+  </header>
+
+  <main>
+    <!-- BLOCO DE ANÚNCIO ADSENSE NO TOPO DO APP -->
+    <div class="ad-banner-container">
+      <ins class="adsbygoogle"
+           style="display:block; width: 100%;"
+           data-ad-client="ca-pub-8503601303761679"
+           data-ad-slot="1234567890"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- ABA 1: REMÉDIOS -->
+    <section id="aba-remedios" class="aba ativa">
+      <form id="form-remedio" class="campo-box">
+        <div class="campo">
+          <label>Medication Name</label>
+          <input type="text" id="nome-remedio" placeholder="e.g., Aspirin" required>
+        </div>
+        <div class="campo">
+          <label>Time</label>
+          <input type="time" id="hora-remedio" required>
+        </div>
+        <button type="submit" class="btn">Add Medication</button>
+      </form>
+      
+      <h3 class="section-title">My Medications</h3>
+      <div id="lista-remedios"></div>
+    </section>
+
+    <!-- ABA 2: CONSULTAS -->
+    <section id="aba-consultas" class="aba">
+      <form id="form-consulta" class="campo-box">
+        <div class="campo">
+          <label>Doctor / Specialty</label>
+          <input type="text" id="nome-medico" placeholder="e.g., Dr. Smith (Cardiology)" required>
+        </div>
+        <div class="campo">
+          <label>Date and Time</label>
+          <input type="datetime-local" id="data-consulta" required>
+        </div>
+        <button type="submit" class="btn">Add Appointment</button>
+      </form>
+
+      <h3 class="section-title">Upcoming Appointments</h3>
+      <div id="lista-consultas"></div>
+    </section>
+
+    <!-- ABA 3: SINAIS VITAIS -->
+    <section id="aba-vintais" class="aba">
+      <form id="form-sinais" class="campo-box">
+        <div class="grid-2">
+          <div class="campo">
+            <label>Blood Pressure</label>
+            <input type="text" id="pressao-sinal" placeholder="120/80">
+          </div>
+          <div class="campo">
+            <label>Sugar (mg/dL)</label>
+            <input type="number" id="glicemia-sinal" placeholder="95">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="campo">
+            <label>Heart Rate (BPM)</label>
+            <input type="number" id="bpm-sinal" placeholder="72">
+          </div>
+          <div class="campo">
+            <label>Temp (°F / °C)</label>
+            <input type="number" step="0.1" id="temp-sinal" placeholder="98.6">
+          </div>
+        </div>
+        <button type="submit" class="btn">Save Vitals</button>
+      </form>
+
+      <h3 class="section-title">Vitals History</h3>
+      <div id="lista-sinais"></div>
+    </section>
+
+    <!-- ABA 4: DICAS DIÁRIAS -->
+    <section id="aba-dicas" class="aba">
+      <div class="card-dica">
+        <h4 id="titulo-dica">💡 Today's Health Tip</h4>
+        <p id="texto-dica">Loading tip...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- NAVEGAÇÃO POR ABAS -->
+  <nav>
+    <button class="btn-nav ativo" onclick="mudarAba('remedios', this)">💊 Meds</button>
+    <button class="btn-nav" onclick="mudarAba('consultas', this)">📅 Appointments</button>
+    <button class="btn-nav" onclick="mudarAba('vintais', this)">❤️ Vitals</button>
+    <button class="btn-nav" onclick="mudarAba('dicas', this)">💡 Tips</button>
+  </nav>
+
+  <!-- TELA DE ANÚNCIO INTERSTITIAL (COMPATÍVEL COM WEB E PWABUILDER) -->
+  <div id="overlay-anuncio">
+    <div class="ads-caixa">
+      <p style="font-size: 0.75rem; color: #94a3b8; letter-spacing: 0.5px;">SPONSORED AD</p>
+      <h3 style="margin-top: 10px; font-weight: 600;">Support My Health!</h3>
+      <div class="contador-ads" id="tempo-ads">5</div>
+      <p style="font-size: 0.85rem; color: #cbd5e1;">Saving your record...</p>
+    </div>
+  </div>
+
+  <script>
+    // SIMULADOR DE INTERSTITIAL SEGURO (Funciona via Web e APK do PWABuilder)
+    function mostrarAnuncioEConcluir(acaoAposAnuncio) {
+      const overlay = document.getElementById('overlay-anuncio');
+      const contador = document.getElementById('tempo-ads');
+      let segundos = 5;
+
+      contador.innerText = segundos;
+      overlay.style.display = 'flex';
+
+      const intervalo = setInterval(() => {
+        segundos--;
+        contador.innerText = segundos;
+        if (segundos <= 0) {
+          clearInterval(intervalo);
+          overlay.style.display = 'none';
+          acaoAposAnuncio();
+        }
+      }, 1000);
+    }
+
+    // BANCO DE DADOS LOCAL
+    let remedios = JSON.parse(localStorage.getItem('remedios')) || [];
+    let consultas = JSON.parse(localStorage.getItem('consultas')) || [];
+    let sinais = JSON.parse(localStorage.getItem('sinais')) || [];
+
+    const dicasSaude = [
+      "Drink at least 8 glasses of water today. Staying hydrated supports kidney function and overall circulation.",
+      "Checking your blood pressure regularly helps monitor your cardiovascular health over time.",
+      "Take a 30-minute walk today. Moderate daily activity helps balance blood sugar levels.",
+      "Avoid screens 30 minutes before sleep to improve your rest quality and melatonin production.",
+      "Keep an accurate record of your daily medications to show your doctor at your next appointment."
+    ];
+
+    function carregarDicaDoDia() {
+      const hoje = new Date().getDate();
+      const indice = hoje % dicasSaude.length;
+      document.getElementById('texto-dica').innerText = dicasSaude[indice];
+    }
+
+    // NAVEGAÇÃO DE ABAS
+    function mudarAba(nomeAba, botao) {
+      document.querySelectorAll('.aba').forEach(el => el.classList.remove('ativa'));
+      document.querySelectorAll('.btn-nav').forEach(el => el.classList.remove('ativo'));
+      
+      document.getElementById('aba-' + nomeAba).classList.add('ativa');
+      botao.classList.add('ativo');
+
+      const titulos = {
+        'remedios': 'My Health - Medications',
+        'consultas': 'My Health - Appointments',
+        'vintais': 'My Health - Vitals',
+        'dicas': 'My Health - Tips'
+      };
+      document.getElementById('titulo-pagina').innerText = titulos[nomeAba];
+    }
+
+    // CADASTROS COM O OVERLAY DE ANÚNCIO
+    document.getElementById('form-remedio').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('nome-remedio').value;
+      const hora = document.getElementById('hora-remedio').value;
+
+      mostrarAnuncioEConcluir(() => {
+        remedios.push({ nome, hora });
+        localStorage.setItem('remedios', JSON.stringify(remedios));
+        document.getElementById('form-remedio').reset();
+        renderizarRemedios();
+      });
+    });
+
+    document.getElementById('form-consulta').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const medico = document.getElementById('nome-medico').value;
+      const data = document.getElementById('data-consulta').value;
+
+      mostrarAnuncioEConcluir(() => {
+        consultas.push({ medico, data });
+        localStorage.setItem('consultas', JSON.stringify(consultas));
+        document.getElementById('form-consulta').reset();
+        renderizarConsultas();
+      });
+    });
+
+    document.getElementById('form-sinais').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pressao = document.getElementById('pressao-sinal').value || '-';
+      const glicemia = document.getElementById('glicemia-sinal').value || '-';
+      const bpm = document.getElementById('bpm-sinal').value || '-';
+      const temp = document.getElementById('temp-sinal').value || '-';
+      const dataHora = new Date().toLocaleString('en-US', { dateStyle: 'short', timeStyle: 'short' });
+
+      mostrarAnuncioEConcluir(() => {
+        sinais.unshift({ pressao, glicemia, bpm, temp, dataHora });
+        localStorage.setItem('sinais', JSON.stringify(sinais));
+        document.getElementById('form-sinais').reset();
+        renderizarSinais();
+      });
+    });
+
+    // RENDERIZAÇÃO
+    function renderizarRemedios() {
+      const el = document.getElementById('lista-remedios');
+      el.innerHTML = remedios.map(r => `
+        <div class="card">
+          <div class="card-info">
+            <h4>${r.nome}</h4>
+            <p>Scheduled: ${r.hora}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderizarConsultas() {
+      const el = document.getElementById('lista-consultas');
+      el.innerHTML = consultas.map(c => `
+        <div class="card" style="border-left-color: #0284c7;">
+          <div class="card-info">
+            <h4>${c.medico}</h4>
+            <p>Date: ${new Date(c.data).toLocaleString('en-US')}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderizarSinais() {
+      const el = document.getElementById('lista-sinais');
+      el.innerHTML = sinais.map(s => `
+        <div class="card" style="border-left-color: #0d9488;">
+          <div class="card-info">
+            <h4>Log: ${s.dataHora}</h4>
+            <p>BP: ${s.pressao} | Glucose: ${s.glicemia} mg/dL</p>
+            <p>HR: ${s.bpm} BPM | Temp: ${s.temp}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderizarRemedios();
+    renderizarConsultas();
+    renderizarSinais();
+    carregarDicaDoDia();
+  </script>
+</body>
+</html>
